@@ -1,8 +1,9 @@
+import os
 from playwright.sync_api import sync_playwright
 import time
 url='http://127.0.0.1:3100'
 with sync_playwright() as w:
- b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=w.chromium.launch(executable_path=os.environ.get('TEST_CHROMIUM'),args=['--no-sandbox'])
  def page(width):
   p=b.new_page(viewport={'width':width,'height':820})
   p.set_default_timeout(8500)

@@ -1,5 +1,24 @@
 # Mazowe College
 
+## Admissions platform
+
+[Desktop preview](docs/images/home.png) · [Mobile preview](docs/images/mobile.png) · [Delivery guide](docs/DELIVERY.md) · [Release checks](docs/RELEASE.md)
+
+![Mazowe College public homepage](docs/images/home.png)
+
+Applicants can save drafts, submit an application and respond to staff requests. Staff manage the intake, review cases and publish decisions. The private demo keeps applications closed. The diagram shows the intended delivery path once cloud access is configured.
+
+```mermaid
+flowchart LR
+    PR[Pull request] --> Test[PostgreSQL and Playwright]
+    PR --> Image[Docker preview checks]
+    Test --> Gate{Main and delivery enabled}
+    Image --> Gate
+    Gate -->|GitHub OIDC| WIF[Google Workload Identity Federation]
+    WIF --> Registry[Artifact Registry]
+    Registry --> Run[Private Cloud Run preview]
+```
+
 Next.js 16 App Router, React 19, Tailwind, PostgreSQL, Prisma 7 and Supabase Auth. This branch extends the former Mazowe University site. The public site describes a proposed institution. Intake starts closed.
 
 ## Operator guide
