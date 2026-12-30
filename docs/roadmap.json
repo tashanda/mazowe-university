@@ -1,0 +1,476 @@
+[
+  {
+    "id": "MZC-001",
+    "phase": 0,
+    "objective": "Discovery and architecture",
+    "task": "Trace intake and decision paths",
+    "hours": 4,
+    "files": "docs",
+    "acceptance": "Match routes to migrations and mark untested services",
+    "priority": "P0",
+    "dependsOn": [],
+    "difficulty": "Moderate",
+    "technology": "Git and Markdown",
+    "risk": "Assuming live access",
+    "reuse": "README and source"
+  },
+  {
+    "id": "MZC-002",
+    "phase": 0,
+    "objective": "Discovery and architecture",
+    "task": "Secure institutional approval",
+    "hours": 4,
+    "files": "docs",
+    "acceptance": "Record signed name, intake, eligibility and data policy",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-001"
+    ],
+    "difficulty": "Moderate",
+    "technology": "Git and Markdown",
+    "risk": "Assuming live access",
+    "reuse": "README and source"
+  },
+  {
+    "id": "MZC-003",
+    "phase": 1,
+    "objective": "College rebranding",
+    "task": "Centralize identity and contacts",
+    "hours": 5,
+    "files": "lib/site.ts",
+    "acceptance": "Verify the mailbox and remove placeholder phone",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-002"
+    ],
+    "difficulty": "Moderate",
+    "technology": "TypeScript and Next",
+    "risk": "Misleading credentials",
+    "reuse": "siteConfig"
+  },
+  {
+    "id": "MZC-004",
+    "phase": 1,
+    "objective": "College rebranding",
+    "task": "Review every brand occurrence",
+    "hours": 6,
+    "files": "app/layout.tsx, components",
+    "acceptance": "Check metadata, icons and accessible names against approved wording",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-003"
+    ],
+    "difficulty": "Moderate",
+    "technology": "TypeScript and Next",
+    "risk": "Misleading credentials",
+    "reuse": "siteConfig"
+  },
+  {
+    "id": "MZC-005",
+    "phase": 2,
+    "objective": "Public website",
+    "task": "Unify intake availability",
+    "hours": 5,
+    "files": "app/admissions, lib/admissions.ts",
+    "acceptance": "Closed intake hides the CTA and rejects direct POST",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-004"
+    ],
+    "difficulty": "Moderate",
+    "technology": "React and Tailwind",
+    "risk": "Lost messages",
+    "reuse": "PageHeader and Section"
+  },
+  {
+    "id": "MZC-006",
+    "phase": 2,
+    "objective": "Public website",
+    "task": "Persist contact requests",
+    "hours": 7,
+    "files": "components/contact-form.tsx",
+    "acceptance": "Simulate a failed write and ensure no receipt appears",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-005"
+    ],
+    "difficulty": "Moderate",
+    "technology": "React and Tailwind",
+    "risk": "Lost messages",
+    "reuse": "PageHeader and Section"
+  },
+  {
+    "id": "MZC-007",
+    "phase": 2,
+    "objective": "Public website",
+    "task": "Reduce image transfer and check navigation",
+    "hours": 6,
+    "files": "public/images, next.config.mjs",
+    "acceptance": "Test 360px keyboard flow and measure hero bytes",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-006"
+    ],
+    "difficulty": "Moderate",
+    "technology": "React and Tailwind",
+    "risk": "Lost messages",
+    "reuse": "PageHeader and Section"
+  },
+  {
+    "id": "MZC-008",
+    "phase": 3,
+    "objective": "Database foundation",
+    "task": "Enforce type checks and build",
+    "hours": 6,
+    "files": "next.config.mjs, .github/workflows",
+    "acceptance": "A deliberate type error blocks a test branch",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-007"
+    ],
+    "difficulty": "Moderate",
+    "technology": "Postgres, Prisma and Zod",
+    "risk": "Duplicate or orphaned rows",
+    "reuse": "Existing migrations"
+  },
+  {
+    "id": "MZC-009",
+    "phase": 3,
+    "objective": "Database foundation",
+    "task": "Introduce approved offerings and ownership",
+    "hours": 9,
+    "files": "prisma/schema.prisma",
+    "acceptance": "Migrate a copy with historical rows and reconcile counts",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-008"
+    ],
+    "difficulty": "High",
+    "technology": "Postgres, Prisma and Zod",
+    "risk": "Duplicate or orphaned rows",
+    "reuse": "Existing migrations"
+  },
+  {
+    "id": "MZC-010",
+    "phase": 3,
+    "objective": "Database foundation",
+    "task": "Make submissions retry safe",
+    "hours": 8,
+    "files": "app/api/applications",
+    "acceptance": "Two concurrent retries produce one reference",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-009"
+    ],
+    "difficulty": "Moderate",
+    "technology": "Postgres, Prisma and Zod",
+    "risk": "Duplicate or orphaned rows",
+    "reuse": "Existing migrations"
+  },
+  {
+    "id": "MZC-011",
+    "phase": 3,
+    "objective": "Database foundation",
+    "task": "Limit abuse and redact errors",
+    "hours": 8,
+    "files": "app/api, lib/validation",
+    "acceptance": "Oversized input fails before parsing and logs contain no applicant fields",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-010"
+    ],
+    "difficulty": "Moderate",
+    "technology": "Postgres, Prisma and Zod",
+    "risk": "Duplicate or orphaned rows",
+    "reuse": "Existing migrations"
+  },
+  {
+    "id": "MZC-012",
+    "phase": 4,
+    "objective": "Applicant accounts and admissions",
+    "task": "Verify applicant sessions and recovery",
+    "hours": 12,
+    "files": "lib/supabase, app/applicant",
+    "acceptance": "Another user cannot open a saved draft",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-011"
+    ],
+    "difficulty": "High",
+    "technology": "Supabase SSR and React",
+    "risk": "Cross-account disclosure",
+    "reuse": "ApplicationSchema"
+  },
+  {
+    "id": "MZC-013",
+    "phase": 4,
+    "objective": "Applicant accounts and admissions",
+    "task": "Save drafts and review answers",
+    "hours": 14,
+    "files": "components/application-form.tsx",
+    "acceptance": "Refresh mid-form and compare the final snapshot",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-012"
+    ],
+    "difficulty": "High",
+    "technology": "Supabase SSR and React",
+    "risk": "Cross-account disclosure",
+    "reuse": "ApplicationSchema"
+  },
+  {
+    "id": "MZC-014",
+    "phase": 4,
+    "objective": "Applicant accounts and admissions",
+    "task": "Quarantine private evidence if required",
+    "hours": 16,
+    "files": "app/api/documents",
+    "acceptance": "Reject disguised files and expired download links",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-013"
+    ],
+    "difficulty": "High",
+    "technology": "Supabase SSR and React",
+    "risk": "Cross-account disclosure",
+    "reuse": "ApplicationSchema"
+  },
+  {
+    "id": "MZC-015",
+    "phase": 4,
+    "objective": "Applicant accounts and admissions",
+    "task": "Publish receipts and track delivery",
+    "hours": 10,
+    "files": "app/applicant, lib/notifications",
+    "acceptance": "Disconnect mail and still recover the receipt after sign-in",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-014"
+    ],
+    "difficulty": "High",
+    "technology": "Supabase SSR and React",
+    "risk": "Cross-account disclosure",
+    "reuse": "ApplicationSchema"
+  },
+  {
+    "id": "MZC-016",
+    "phase": 5,
+    "objective": "Staff portal",
+    "task": "Separate reviewer and approver permissions",
+    "hours": 9,
+    "files": "app/admin, lib/supabase",
+    "acceptance": "Exercise each role against direct requests",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-015"
+    ],
+    "difficulty": "High",
+    "technology": "Next server actions and Prisma",
+    "risk": "Unauthorized decisions",
+    "reuse": "Admin filters"
+  },
+  {
+    "id": "MZC-017",
+    "phase": 5,
+    "objective": "Staff portal",
+    "task": "Record decisions and immutable events",
+    "hours": 10,
+    "files": "app/admin, prisma",
+    "acceptance": "Race two decisions and accept exactly one",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-016"
+    ],
+    "difficulty": "High",
+    "technology": "Next server actions and Prisma",
+    "risk": "Unauthorized decisions",
+    "reuse": "Admin filters"
+  },
+  {
+    "id": "MZC-018",
+    "phase": 5,
+    "objective": "Staff portal",
+    "task": "Request and receive corrections",
+    "hours": 8,
+    "files": "app/admin, app/applicant",
+    "acceptance": "Only requested fields reopen and the original survives",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-017"
+    ],
+    "difficulty": "Moderate",
+    "technology": "Next server actions and Prisma",
+    "risk": "Unauthorized decisions",
+    "reuse": "Admin filters"
+  },
+  {
+    "id": "MZC-019",
+    "phase": 5,
+    "objective": "Staff portal",
+    "task": "Paginate queues and assign cases",
+    "hours": 6,
+    "files": "app/admin",
+    "acceptance": "Traverse equal timestamps without duplicates",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-018"
+    ],
+    "difficulty": "Moderate",
+    "technology": "Next server actions and Prisma",
+    "risk": "Unauthorized decisions",
+    "reuse": "Admin filters"
+  },
+  {
+    "id": "MZC-020",
+    "phase": 6,
+    "objective": "Production readiness",
+    "task": "Rehearse restore and retention",
+    "hours": 8,
+    "files": "docs, prisma",
+    "acceptance": "Restore encrypted backup into isolation and verify counts",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-019"
+    ],
+    "difficulty": "Moderate",
+    "technology": "Chromium and Postgres",
+    "risk": "Data loss",
+    "reuse": "Existing application flow"
+  },
+  {
+    "id": "MZC-021",
+    "phase": 6,
+    "objective": "Production readiness",
+    "task": "Run accessibility, privacy and peak tests",
+    "hours": 10,
+    "files": "tests, app",
+    "acceptance": "Staff complete synthetic case on mobile with no access leaks",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-020"
+    ],
+    "difficulty": "High",
+    "technology": "Chromium and Postgres",
+    "risk": "Data loss",
+    "reuse": "Existing application flow"
+  },
+  {
+    "id": "MZC-022",
+    "phase": 6,
+    "objective": "Production readiness",
+    "task": "Practice release and rollback",
+    "hours": 6,
+    "files": "docs, deployment",
+    "acceptance": "Disable intake during outage and replay pending notices once",
+    "priority": "P0",
+    "dependsOn": [
+      "MZC-021"
+    ],
+    "difficulty": "Moderate",
+    "technology": "Chromium and Postgres",
+    "risk": "Data loss",
+    "reuse": "Existing application flow"
+  },
+  {
+    "id": "MZC-023",
+    "phase": 7,
+    "objective": "Analytics",
+    "task": "Count applications by intake",
+    "hours": 8,
+    "files": "app/admin/reports",
+    "acceptance": "Totals match SQL and small groups stay suppressed",
+    "priority": "P1",
+    "dependsOn": [
+      "MZC-022"
+    ],
+    "difficulty": "Moderate",
+    "technology": "SQL",
+    "risk": "Reidentification",
+    "reuse": "Application dates"
+  },
+  {
+    "id": "MZC-024",
+    "phase": 7,
+    "objective": "Analytics",
+    "task": "Measure review delays",
+    "hours": 8,
+    "files": "app/admin/reports",
+    "acceptance": "Compare event intervals to hand-calculated cases",
+    "priority": "P1",
+    "dependsOn": [
+      "MZC-023"
+    ],
+    "difficulty": "Moderate",
+    "technology": "SQL",
+    "risk": "Reidentification",
+    "reuse": "Application dates"
+  },
+  {
+    "id": "MZC-025",
+    "phase": 8,
+    "objective": "Student services",
+    "task": "Convert accepted offers to enrolments",
+    "hours": 16,
+    "files": "app/student, prisma",
+    "acceptance": "Reject duplicate or unaccepted enrolments",
+    "priority": "P2",
+    "dependsOn": [
+      "MZC-022"
+    ],
+    "difficulty": "High",
+    "technology": "React and Prisma",
+    "risk": "Wrong student mapping",
+    "reuse": "Application ID"
+  },
+  {
+    "id": "MZC-026",
+    "phase": 8,
+    "objective": "Student services",
+    "task": "Expose academic records",
+    "hours": 18,
+    "files": "app/student",
+    "acceptance": "Other students cannot retrieve grades",
+    "priority": "P2",
+    "dependsOn": [
+      "MZC-025"
+    ],
+    "difficulty": "High",
+    "technology": "React and Prisma",
+    "risk": "Wrong student mapping",
+    "reuse": "Application ID"
+  },
+  {
+    "id": "MZC-027",
+    "phase": 9,
+    "objective": "AI assistance",
+    "task": "Publish approved searchable FAQ",
+    "hours": 8,
+    "files": "lib/faq, components",
+    "acceptance": "Each answer links to a current policy and unknowns escalate",
+    "priority": "P2",
+    "dependsOn": [
+      "MZC-022"
+    ],
+    "difficulty": "Moderate",
+    "technology": "TypeScript and retrieval",
+    "risk": "Invented policy",
+    "reuse": "Admissions copy"
+  },
+  {
+    "id": "MZC-028",
+    "phase": 9,
+    "objective": "AI assistance",
+    "task": "Evaluate an optional grounded chatbot",
+    "hours": 14,
+    "files": "app/api/chat",
+    "acceptance": "Block personal queries and compare citations to staff answers",
+    "priority": "P2",
+    "dependsOn": [
+      "MZC-027"
+    ],
+    "difficulty": "High",
+    "technology": "TypeScript and retrieval",
+    "risk": "Invented policy",
+    "reuse": "Admissions copy"
+  }
+]

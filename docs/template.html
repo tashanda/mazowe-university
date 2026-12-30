@@ -1,0 +1,42 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mazowe College · Engineering plan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#19382e;font:16px/1.65 system-ui;--card:white;--line:#87998855}body.dark{background:#13231e;color:#f3efe2;--card:#203b32}aside{position:fixed;inset:0 auto 0 0;width:260px;overflow:auto;background:#103c30;color:white;padding:24px 14px}a{color:inherit}aside a{display:block;text-decoration:none;font-size:14px;padding:6px 10px}aside b,small{color:#eac581;letter-spacing:2px}aside a.active,aside a:hover{background:#346253;border-radius:7px}main{margin-left:260px;padding:0 5% 60px;max-width:1300px}header{position:sticky;top:0;background:var(--card);padding:12px;z-index:1}button,input,select,.btn{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:inherit;padding:8px;cursor:pointer;max-width:100%}button:hover,.btn:hover{outline:2px solid #bc9239}h1,h2{font:normal clamp(28px,4vw,48px) Georgia;margin:24px 0 16px}h2{font-size:32px}section{scroll-margin-top:95px;border-bottom:1px solid var(--line);padding:24px 0}p{white-space:pre-line;overflow-wrap:anywhere}details,article{padding:14px;background:var(--card);margin:9px 0;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.grid strong{display:block;font:32px Georgia}.scroll{overflow:auto}.path{white-space:nowrap;margin:10px 0}.node{border-left:5px solid #178256}.new{border-color:#9862cb}output{display:block;white-space:pre-line}progress{accent-color:#328463}#menu{display:none}
+@media(max-width:800px){aside{display:none;z-index:3}aside.show,#menu{display:block}main{margin:0}header{position:static}}
+@media print{aside,header,button:not(.node),.btn,select{display:none}main{margin:0}.path{white-space:normal}.scroll{overflow:visible}body.dark{background:white;color:black;--card:white}}
+</style>
+<aside><b> MAZOWE COLLEGE</b><hr><nav></nav></aside><main><header><button id=menu>Contents</button> <input type=search placeholder="Search the plan" aria-label="Search the plan"> <button id=theme>Light / dark</button> <button onclick="print()">Print</button> <a href="#s0">↑ Top</a></header>
+<div id=content></div></main><script>
+const [titles,sections,graphs,inventory,tasks,records,phases]=DATA_HERE
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;'),num=i=>('0'+(i+1)).slice(-2)
+$('nav').innerHTML=titles.map((t,i)=>'<a href="#s'+i+'">'+num(i)+'　'+t+'</a>').join('')
+content.innerHTML=titles.map((t,i)=>'<section id=s'+i+'><h2>'+num(i)+'　'+t+'</h2><p>'+esc(sections[i])+'</p></section>').join('')
+const comps=inventory.filter(x=>x[0].startsWith('components/'))
+s0.insertAdjacentHTML('afterbegin','<article style="background:#154633;color:white;padding:28px"><small>ENGINEERING REVIEW　 /　 F72C4FD</small><h1>Mazowe College</h1>Architecture & admissions release plan</article><div class=grid>'+Object.entries({Pages:13,Components:comps.length,...Object.fromEntries(['Keep','Improve','Refactor','Replace'].map(k=>[k,comps.filter(x=>x[2]==k).length])),Missing:7,Critical:5,Tasks:tasks.length,Hours:tasks.reduce((s,t)=>s+t.hours,0)}).map(([k,v])=>'<article><strong>'+v+'</strong>'+k+'</article>').join('')+'</div>')
+const options=a=>a.map(x=>'<option>'+x+'</option>').join('')
+s1.innerHTML+='<select aria-label="Component action" id=filter>'+options(['All','Keep','Improve','Refactor','Replace'])+'</select>'+inventory.map(([x,p,k,r,d])=>'<details data-status='+k+' style="border-left:5px solid '+({Keep:'seagreen',Improve:'steelblue',Refactor:'orange',Replace:'crimson'})[k]+'"><summary>'+k+' · '+x+'</summary>'+esc(p)+'<p>'+r+'</p>Imports · '+esc(d)+'</details>').join('')
+filter.onchange=()=>all('[data-status]').forEach(e=>e.hidden=filter.value!='All'&&filter.value!=e.dataset.status)
+const paths=g=>g.split('|').map(x=>x.split('>')),known=new Set(graphs.filter((_,i)=>[0,3].includes(i)).flatMap(x=>paths(x[1]).flat()).concat('About Academics Research Community Admissions Apply Contact Applications Inquiries ApplicationSchema'.split(' '),['Application detail','Application']))
+s5.innerHTML+='<select id=view aria-label="Architecture comparison">'+options(['All diagrams',...graphs.map(x=>x[0])])+'</select> Green · existing　 Purple · proposed'+graphs.map(([n,g,r],i)=>'<details open><summary>'+n+'</summary><button onclick="zoomGraph(this,1.2)">＋</button> <button onclick="zoomGraph(this,.83)">−</button><div class=scroll><div>'+paths(g).map(p=>'<div class=path>'+p.map(x=>'<button class="node '+(known.has(x)?'':'new')+'">'+x+'</button>').join(' → ')+'</div>').join('')+'</div></div><output></output><p>'+r+'</p></details>').join('')
+function zoomGraph(b,m){let el=b.parentNode.querySelector('.scroll div');el.style.zoom=Math.max(.6,Math.min(2,(+el.style.zoom||1)*m))}
+view.onchange=()=>all('#s5 details').forEach((e,i)=>e.hidden=view.selectedIndex&&view.selectedIndex!=i+1)
+all('.node').forEach(b=>b.onclick=()=>{let box=b.closest('details'),i=all('#s5 details').indexOf(box),n=b.textContent,k=known.has(n),t=tasks.find(t=>t.task.toLowerCase().includes(n.toLowerCase()))||tasks[[9,11,22,6,10,12,8,15,19,4,19][i]],p=paths(graphs[i][1]).filter(a=>a.includes(n)),prev=p.map(a=>a[a.indexOf(n)-1]).filter(Boolean),next=p.map(a=>a[a.indexOf(n)+1]).filter(Boolean)
+box.querySelector('output').textContent=n+' · '+(k?'Existing':'Proposed')+'\nUpstream · '+(prev.join(', ')||'Entry point')+'  →  Downstream · '+(next.join(', ')||'End of path')+'\n'+graphs[i][2]+'\nRelated work · '+t.id+' · '+t.task+' · '+t.technology+' · '+t.files+'\n'+t.acceptance+(i==6?'\nPK id · '+sections[8]:'')})
+s18.innerHTML+=records.map(r=>'<details><summary>'+r.split('\n')[0]+'</summary><p>'+r.slice(r.indexOf('\n'))+'</p></details>').join('')
+s16.innerHTML+='<select id=priority aria-label=Priority>'+options(['All','P0','P1','P2'])+'</select> <button id=resetBtn>Reset</button> <button id=download>Export JSON</button> <label class=btn>Import JSON<input type=file hidden id=upload></label>'+phases.map((p,i)=>'<article><b>'+i+' · '+p+'</b> <progress></progress>'+tasks.filter(t=>t.phase==i).map(t=>'<details data-p='+t.priority+'><summary><input type=checkbox id="'+t.id+'" aria-label="'+t.id+'"> '+t.id+' · '+t.task+' · '+t.hours+' h</summary><p>'+Object.entries(t).slice(5).map(([k,v])=>k+' — '+(String(v)||'None')).join('\n')+'</p></details>').join('')+'</article>').join('')
+priority.onchange=()=>all('[data-p]').forEach(e=>e.hidden=priority.value!='All'&&priority.value!=e.dataset.p)
+const boxes=all('[type=checkbox]'),key='mazowe-v1',done=()=>boxes.filter(x=>x.checked).map(x=>x.id)
+function refresh(){all('progress').forEach(p=>{p.max=p.parentNode.querySelectorAll('input').length;p.value=p.parentNode.querySelectorAll(':checked').length;p.title=p.value+'/'+p.max});try{localStorage.setItem(key,JSON.stringify(done()))}catch{}}
+function restore(a){if(!Array.isArray(a)||a.some(x=>!boxes.some(b=>b.id===x)))throw Error();boxes.forEach(b=>b.checked=a.includes(b.id));refresh()}
+try{restore(JSON.parse(localStorage.getItem(key)||'[]'))}catch{refresh()}
+boxes.forEach(b=>b.onchange=refresh)
+resetBtn.onclick=()=>confirm('Clear all local progress?')&&restore([])
+download.onclick=()=>{let a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(done()));a.download='mazowe-progress.json';a.click()}
+upload.onchange=async()=>{try{restore(JSON.parse(await upload.files[0].text()))}catch{alert('Invalid checklist')}upload.value=''}
+theme.onclick=()=>document.body.classList.toggle('dark')
+menu.onclick=()=>$('aside').classList.toggle('show')
+$('nav').onclick=()=>$('aside').classList.remove('show')
+$('input').oninput=e=>{let q=e.target.value.toLowerCase();all('section').forEach(s=>s.hidden=!s.textContent.toLowerCase().includes(q));all('details').forEach(d=>d.open=q?d.textContent.toLowerCase().includes(q):!!d.closest('#s5'))}
+onscroll=()=>{let s=all('section').filter(e=>!e.hidden&&e.getBoundingClientRect().top<150).pop();all('nav a').forEach(a=>a.classList.toggle('active',s&&a.hash=='#'+s.id))}
+onscroll()
+onbeforeprint=()=>all('details').forEach(d=>d.open=true)
+</script></html>
