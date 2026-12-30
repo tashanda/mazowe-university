@@ -13,6 +13,7 @@ function redirectWithCookies(url: URL, response: NextResponse) {
 }
 
 export async function updateSession(request: NextRequest) {
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)return new NextResponse('Staff access is unavailable until the database and authentication service are configured.',{status:503})
   let response = NextResponse.next({ request })
 
   const supabase = createServerClient(

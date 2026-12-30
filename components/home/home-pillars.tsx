@@ -37,7 +37,7 @@ const pillars = [
     icon: Users,
     title: 'Community Extension',
     description:
-      'Proposed outreach connecting the university with farmers and rural communities across the district.',
+      'Proposed outreach connecting the college with farmers and rural communities across the district.',
   },
   {
     icon: Wheat,
@@ -54,7 +54,7 @@ export function HomePillars() {
         <SectionHeading
           eyebrow="Our purpose"
           title="One mission, connecting agriculture to national development"
-          description="Agriculture is our primary identity. Every proposed pillar of the university is designed to strengthen it — with technology serving as an enabler, never the focus."
+          description="Agriculture is our primary identity. Every proposed pillar of the college is designed to strengthen it — with technology serving as an enabler, never the focus."
         />
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

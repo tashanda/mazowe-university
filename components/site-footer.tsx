@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import { BrandMark } from '@/components/brand-mark'
 import { mainNav, siteConfig } from '@/lib/site'
 
@@ -18,7 +18,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-5 lg:col-span-1">
             <BrandMark variant="inverted" />
             <p className="max-w-xs text-sm leading-relaxed text-primary-foreground/75">
-              A proposed university in {siteConfig.location}, being established
+              A proposed college in {siteConfig.location}, being established
               to advance agricultural education, applied research, and community
               development.
             </p>
@@ -71,17 +71,9 @@ export function SiteFooter() {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="transition-colors hover:text-primary-foreground"
-                >
-                  {siteConfig.email}
-                </a>
+                <Link href="/contact">Contact admissions</Link>
               </li>
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                <span>{siteConfig.phone}</span>
-              </li>
+              <li><Link href="/privacy">Privacy notice</Link></li>
             </ul>
           </div>
         </div>

@@ -7,10 +7,10 @@ const __dirname = dirname(__filename)
 
 const nextConfig = {
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   images: {
-    unoptimized: true,
+    unoptimized: false,
   },
   turbopack: {
     // Use an absolute path for turbopack.root to ensure Turbopack compiles the correct project directory

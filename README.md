@@ -1,159 +1,45 @@
-# Mazowe University Technology Platform
+# Mazowe College
 
-A full-stack university technology platform built for Mazowe University of Agricultural Science in Zimbabwe.
+Next.js 16 App Router, React 19, Tailwind, PostgreSQL, Prisma 7 and Supabase Auth. This branch extends the former Mazowe University site. The public site describes a proposed institution. Intake starts closed.
 
-The platform combines a public-facing university website with an evolving admissions and administrative system. The current version supports persistent prospective-student inquiries through a validated Next.js API and PostgreSQL database, with future development focused on admissions operations, automation, analytics, and AI-assisted workflows.
+## Operator guide
 
-## Current Features
+- Open /admin/login with a staff account. Use /admin/homepage to edit the headline and introduction and /admin/intake for approved offerings, admission rules, contact email and privacy text. Saving a privacy notice enables enquiries. Check a verified staff member is monitoring them before publication.
+- /apply handles new and returning applicants by verified email code. It supports one August 2027 record per account, manual draft saving, review, a receipt, messages, replies and offer confirmation. /privacy displays the staff-authored notice.
+- /admin/applications supports search, filters and review. Start review before requesting information or posting a final decision. All messages are applicant-visible. An applicant reply returns the case to review. Final decisions are locked. Offer confirmation records intent only. /admin/inquiries tracks follow-up.
+- Ask Mazowe runs a small local statistical topic classifier against fixed FAQ answers in components/college-guide.tsx. It has no access to application data. Review answers and proposed programmes before launch.
 
-### Public University Website
-- Responsive university website built with Next.js and React
-- Academic programs, research, admissions, community, and institutional pages
-- Reusable component-based UI
-- Responsive navigation and mobile layouts
+## Setup
 
-### Inquiry Management System
-- Prospective-student interest form
-- Client-side and server-side validation with Zod
-- Next.js API endpoint for inquiry submissions
-- Persistent PostgreSQL storage
-- Prisma ORM for database access
-- Inquiry workflow statuses:
-  - NEW
-  - CONTACTED
-  - QUALIFIED
-  - CLOSED
-- Loading, validation, success, and error states
-- Protection against invalid submissions reaching the database
+Use Node 24 and pnpm with the committed lockfile. Copy .env.example into .env.local for Next and supply the same DATABASE_URL to the Prisma CLI via the shell. Use a dedicated database per environment. Never commit secrets.
 
-## Tech Stack
-
-### Frontend
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-
-### Backend
-- Next.js App Router / Route Handlers
-- Zod
-
-### Database
-- PostgreSQL
-- Supabase
-- Prisma ORM
-
-### Development
-- pnpm
-- ESLint
-- Git / GitHub
-
-## Architecture
-
-The inquiry system currently follows this request flow:
-
-Prospective Student
-        ↓
-Interest Form
-        ↓
-Client Validation (Zod)
-        ↓
-POST /api/inquiries
-        ↓
-Server Validation (Zod)
-        ↓
-Prisma ORM
-        ↓
-PostgreSQL
-        ↓
-Persistent Inquiry Record
-        ↓
-API Response
-        ↓
-Success / Error UI
-
-The application intentionally validates submissions on both the client and server. Client validation improves user experience, while server validation protects data integrity because client-side validation can be bypassed.
-
-## Database Model
-
-The current `Inquiry` model stores:
-
-- Unique inquiry ID
-- First name
-- Last name
-- Email
-- Optional phone number
-- Area of interest
-- Optional message
-- Workflow status
-- Creation timestamp
-- Last-updated timestamp
-
-Database schema changes are managed through Prisma migrations.
-
-## Current Development
-
-The platform is under active development.
-
-Current engineering focus:
-
-- Administrative inquiry management
-- Protected administrative routes
-- Inquiry status workflows
-- Production deployment and hardening
-
-## Planned Development
-
-Future versions are planned to expand the platform with:
-
-- Admissions workflow management
-- Automated applicant follow-up
-- Scheduling and CRM integrations
-- Document intelligence
-- AI-assisted inquiry routing and student support
-- Operational analytics
-- Enrollment and student-success machine learning systems
-
-These capabilities will be introduced incrementally as operational requirements are validated rather than as disconnected AI features.
-
-## Local Development
-
-Clone the repository and install dependencies:
-
-    pnpm install
-
-Create a local environment file with the required database configuration.
-
-Example:
-
-    DATABASE_URL="postgresql://..."
-
-Never commit production credentials or local `.env` files.
-
-Generate the Prisma client:
-
+    pnpm install --frozen-lockfile
     pnpm exec prisma generate
+    pnpm exec prisma migrate deploy
+    pnpm dev
 
-Run the development server:
+Back up any existing database first. Migrations add tables and nullable ownership. Earlier submissions are intentionally unlinked and kept read-only until staff verify ownership. Row-level security denies client table access. Use an appropriately scoped server database connection with access to these tables. Check role grants in staging before migration.
 
-    pnpm run dev
+## Before opening
 
-Then open the local development URL shown by Next.js.
+1. Obtain written approval for the name, qualifications, programme and level combinations, eligibility, fees, dates, minor safeguards, retention, legal basis and privacy notice. The inherited catalogue supports only associate and bachelor levels and one proposed intake. If approval differs, update lib/admissions.ts, validation, Prisma enums and migrations first.
+2. Use managed Postgres and Supabase Auth with separate staging and production projects. Configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY at build and runtime. Configure verified sender SMTP and email signup. Both confirmation and magic link templates must include {{ .Token }} for the code screen. Test with a new and a returning inbox. Restrict redirect origins.
+3. Create confirmed staff accounts through trusted administration. Assign app_metadata.role = admin only via trusted server administration. Staff use password login. This version has a single staff role with decision and publishing authority. Limit access to authorized decision makers. Enforce staff MFA through a protected identity gateway before handling records. Test revocation.
+4. Use HTTPS hosting for Next with environment secrets, restricted logs, edge request limits, abuse monitoring, and encrypted backups. Verify restoration, privacy procedures and staff responsibilities. Avoid logging search queries. Run pnpm run lint, pnpm exec tsc --noEmit, pnpm build and pnpm start. Test on staging with fictional records.
+5. Verify sign-in, receipt, private status, update and reply, final decision, enquiries, rejected access, closed intake and mobile navigation. Confirm a person monitors both queues. Publish approved settings and enable intake only after sign-off. To stop new submissions uncheck the intake switch. Existing applicants retain status access. Roll back only to code that respects closure or block writes at the host first.
 
-## Quality Checks
+## Scope
 
-Before changes are merged, the project can be verified with:
+Updates are visible inside the portal. Email codes are for authentication. Automated decision emails, document handling, tuition, registration, separate review and approval roles, retention automation and a student records system remain outside this release. Do not ask for uploads or documents through enquiry forms.
 
-    pnpm run lint
-    pnpm exec tsc --noEmit
-    pnpm run build
+## Local regression test
 
-## Project Status
+Use an isolated disposable PostgreSQL database with migrations applied. Never point this test at real services. The fixture simulates identity for any supplied test email. It must only run on loopback. With Python Playwright and Chromium installed, run these commands in separate terminals. Supply the disposable DATABASE_URL to the second terminal. Discard the test build afterwards because Next embeds public settings.
 
-Active development.
+    node tests/auth-fixture.cjs
 
-The current version includes a functioning end-to-end persistent inquiry workflow:
+    NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5559 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=local-test-only pnpm exec next dev -H 127.0.0.1 -p 3100
 
-    Browser → API → Validation → ORM → PostgreSQL → Response → UI
+    python tests/portal.py
 
-Additional administrative and admissions capabilities are being developed incrementally.
+The offline engineering plan is docs/mazowe-college-system-design.html. Its audit describes commit f72c4fd before this branch. The roadmap describes design goals, not release certification. Regenerate with python3 docs/render.py in a Git checkout containing that revision. See docs/RELEASE.md for the current verification record.

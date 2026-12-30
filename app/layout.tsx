@@ -1,4 +1,4 @@
-import { Analytics } from '@vercel/analytics/next'
+import {CollegeGuide} from '@/components/college-guide'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Source_Serif_4 } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
@@ -19,15 +19,15 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Mazowe University of Agricultural Science',
-    template: '%s | Mazowe University of Agricultural Science',
+    default: 'Mazowe College',
+    template: '%s | Mazowe College',
   },
   description:
-    'A proposed university in Mazowe District, Zimbabwe, connecting agricultural education, applied research, technology, and community extension for national development. Currently under development.',
+    'A proposed college in Mazowe District, Zimbabwe, connecting agricultural education, applied research, technology, and community extension for national development. Currently under development.',
   keywords: [
-    'Mazowe University',
+    'Mazowe College',
     'agricultural science',
-    'Zimbabwe university',
+    'Zimbabwe college',
     'applied research',
     'food security',
     'agricultural education',
@@ -82,8 +82,8 @@ export default function RootLayout({
             {children}
           </main>
           <SiteFooter />
+          <CollegeGuide />
         </div>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

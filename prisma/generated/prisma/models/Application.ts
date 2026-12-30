@@ -35,6 +35,8 @@ export type ApplicationSumAggregateOutputType = {
 }
 
 export type ApplicationMinAggregateOutputType = {
+  owner: string | null
+  offerConfirmed: boolean | null
   id: string | null
   status: $Enums.ApplicationStatus | null
   firstName: string | null
@@ -60,6 +62,8 @@ export type ApplicationMinAggregateOutputType = {
 }
 
 export type ApplicationMaxAggregateOutputType = {
+  owner: string | null
+  offerConfirmed: boolean | null
   id: string | null
   status: $Enums.ApplicationStatus | null
   firstName: string | null
@@ -85,6 +89,8 @@ export type ApplicationMaxAggregateOutputType = {
 }
 
 export type ApplicationCountAggregateOutputType = {
+  owner: number
+  offerConfirmed: number
   id: number
   status: number
   firstName: number
@@ -120,6 +126,8 @@ export type ApplicationSumAggregateInputType = {
 }
 
 export type ApplicationMinAggregateInputType = {
+  owner?: true
+  offerConfirmed?: true
   id?: true
   status?: true
   firstName?: true
@@ -145,6 +153,8 @@ export type ApplicationMinAggregateInputType = {
 }
 
 export type ApplicationMaxAggregateInputType = {
+  owner?: true
+  offerConfirmed?: true
   id?: true
   status?: true
   firstName?: true
@@ -170,6 +180,8 @@ export type ApplicationMaxAggregateInputType = {
 }
 
 export type ApplicationCountAggregateInputType = {
+  owner?: true
+  offerConfirmed?: true
   id?: true
   status?: true
   firstName?: true
@@ -282,6 +294,8 @@ export type ApplicationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 export type ApplicationGroupByOutputType = {
+  owner: string | null
+  offerConfirmed: boolean
   id: string
   status: $Enums.ApplicationStatus
   firstName: string
@@ -330,6 +344,8 @@ export type ApplicationWhereInput = {
   AND?: Prisma.ApplicationWhereInput | Prisma.ApplicationWhereInput[]
   OR?: Prisma.ApplicationWhereInput[]
   NOT?: Prisma.ApplicationWhereInput | Prisma.ApplicationWhereInput[]
+  owner?: Prisma.StringNullableFilter<"Application"> | string | null
+  offerConfirmed?: Prisma.BoolFilter<"Application"> | boolean
   id?: Prisma.StringFilter<"Application"> | string
   status?: Prisma.EnumApplicationStatusFilter<"Application"> | $Enums.ApplicationStatus
   firstName?: Prisma.StringFilter<"Application"> | string
@@ -352,9 +368,12 @@ export type ApplicationWhereInput = {
   confirmedAccuracy?: Prisma.BoolFilter<"Application"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Application"> | Date | string
+  events?: Prisma.ApplicationEventListRelationFilter
 }
 
 export type ApplicationOrderByWithRelationInput = {
+  owner?: Prisma.SortOrderInput | Prisma.SortOrder
+  offerConfirmed?: Prisma.SortOrder
   id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
@@ -377,13 +396,16 @@ export type ApplicationOrderByWithRelationInput = {
   confirmedAccuracy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  events?: Prisma.ApplicationEventOrderByRelationAggregateInput
 }
 
 export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
+  owner?: string
   id?: string
   AND?: Prisma.ApplicationWhereInput | Prisma.ApplicationWhereInput[]
   OR?: Prisma.ApplicationWhereInput[]
   NOT?: Prisma.ApplicationWhereInput | Prisma.ApplicationWhereInput[]
+  offerConfirmed?: Prisma.BoolFilter<"Application"> | boolean
   status?: Prisma.EnumApplicationStatusFilter<"Application"> | $Enums.ApplicationStatus
   firstName?: Prisma.StringFilter<"Application"> | string
   lastName?: Prisma.StringFilter<"Application"> | string
@@ -405,9 +427,12 @@ export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
   confirmedAccuracy?: Prisma.BoolFilter<"Application"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Application"> | Date | string
-}, "id">
+  events?: Prisma.ApplicationEventListRelationFilter
+}, "id" | "owner">
 
 export type ApplicationOrderByWithAggregationInput = {
+  owner?: Prisma.SortOrderInput | Prisma.SortOrder
+  offerConfirmed?: Prisma.SortOrder
   id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
@@ -441,6 +466,8 @@ export type ApplicationScalarWhereWithAggregatesInput = {
   AND?: Prisma.ApplicationScalarWhereWithAggregatesInput | Prisma.ApplicationScalarWhereWithAggregatesInput[]
   OR?: Prisma.ApplicationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ApplicationScalarWhereWithAggregatesInput | Prisma.ApplicationScalarWhereWithAggregatesInput[]
+  owner?: Prisma.StringNullableWithAggregatesFilter<"Application"> | string | null
+  offerConfirmed?: Prisma.BoolWithAggregatesFilter<"Application"> | boolean
   id?: Prisma.StringWithAggregatesFilter<"Application"> | string
   status?: Prisma.EnumApplicationStatusWithAggregatesFilter<"Application"> | $Enums.ApplicationStatus
   firstName?: Prisma.StringWithAggregatesFilter<"Application"> | string
@@ -466,6 +493,8 @@ export type ApplicationScalarWhereWithAggregatesInput = {
 }
 
 export type ApplicationCreateInput = {
+  owner?: string | null
+  offerConfirmed?: boolean
   id?: string
   status?: $Enums.ApplicationStatus
   firstName: string
@@ -488,9 +517,12 @@ export type ApplicationCreateInput = {
   confirmedAccuracy: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  events?: Prisma.ApplicationEventCreateNestedManyWithoutApplicationInput
 }
 
 export type ApplicationUncheckedCreateInput = {
+  owner?: string | null
+  offerConfirmed?: boolean
   id?: string
   status?: $Enums.ApplicationStatus
   firstName: string
@@ -513,9 +545,12 @@ export type ApplicationUncheckedCreateInput = {
   confirmedAccuracy: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  events?: Prisma.ApplicationEventUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type ApplicationUpdateInput = {
+  owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -538,9 +573,12 @@ export type ApplicationUpdateInput = {
   confirmedAccuracy?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.ApplicationEventUpdateManyWithoutApplicationNestedInput
 }
 
 export type ApplicationUncheckedUpdateInput = {
+  owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -563,9 +601,12 @@ export type ApplicationUncheckedUpdateInput = {
   confirmedAccuracy?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.ApplicationEventUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type ApplicationCreateManyInput = {
+  owner?: string | null
+  offerConfirmed?: boolean
   id?: string
   status?: $Enums.ApplicationStatus
   firstName: string
@@ -591,6 +632,8 @@ export type ApplicationCreateManyInput = {
 }
 
 export type ApplicationUpdateManyMutationInput = {
+  owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -616,6 +659,8 @@ export type ApplicationUpdateManyMutationInput = {
 }
 
 export type ApplicationUncheckedUpdateManyInput = {
+  owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -641,6 +686,8 @@ export type ApplicationUncheckedUpdateManyInput = {
 }
 
 export type ApplicationCountOrderByAggregateInput = {
+  owner?: Prisma.SortOrder
+  offerConfirmed?: Prisma.SortOrder
   id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
@@ -670,6 +717,8 @@ export type ApplicationAvgOrderByAggregateInput = {
 }
 
 export type ApplicationMaxOrderByAggregateInput = {
+  owner?: Prisma.SortOrder
+  offerConfirmed?: Prisma.SortOrder
   id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
@@ -695,6 +744,8 @@ export type ApplicationMaxOrderByAggregateInput = {
 }
 
 export type ApplicationMinOrderByAggregateInput = {
+  owner?: Prisma.SortOrder
+  offerConfirmed?: Prisma.SortOrder
   id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
@@ -723,6 +774,15 @@ export type ApplicationSumOrderByAggregateInput = {
   completionYear?: Prisma.SortOrder
 }
 
+export type ApplicationScalarRelationFilter = {
+  is?: Prisma.ApplicationWhereInput
+  isNot?: Prisma.ApplicationWhereInput
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type EnumApplicationStatusFieldUpdateOperationsInput = {
   set?: $Enums.ApplicationStatus
 }
@@ -743,13 +803,178 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type ApplicationCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCreateWithoutEventsInput, Prisma.ApplicationUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.ApplicationCreateOrConnectWithoutEventsInput
+  connect?: Prisma.ApplicationWhereUniqueInput
+}
+
+export type ApplicationUpdateOneRequiredWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCreateWithoutEventsInput, Prisma.ApplicationUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.ApplicationCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.ApplicationUpsertWithoutEventsInput
+  connect?: Prisma.ApplicationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ApplicationUpdateToOneWithWhereWithoutEventsInput, Prisma.ApplicationUpdateWithoutEventsInput>, Prisma.ApplicationUncheckedUpdateWithoutEventsInput>
+}
+
+export type ApplicationCreateWithoutEventsInput = {
+  owner?: string | null
+  offerConfirmed?: boolean
+  id?: string
+  status?: $Enums.ApplicationStatus
+  firstName: string
+  lastName: string
+  dateOfBirth: Date | string
+  nationality: string
+  email: string
+  phone: string
+  address: string
+  program: string
+  studyLevel: $Enums.StudyLevel
+  intendedIntake: $Enums.IntendedIntake
+  previousSchool: string
+  qualification: string
+  completionYear: number
+  academicResults: string
+  activities?: string | null
+  testScores?: string | null
+  personalStatement?: string | null
+  confirmedAccuracy: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApplicationUncheckedCreateWithoutEventsInput = {
+  owner?: string | null
+  offerConfirmed?: boolean
+  id?: string
+  status?: $Enums.ApplicationStatus
+  firstName: string
+  lastName: string
+  dateOfBirth: Date | string
+  nationality: string
+  email: string
+  phone: string
+  address: string
+  program: string
+  studyLevel: $Enums.StudyLevel
+  intendedIntake: $Enums.IntendedIntake
+  previousSchool: string
+  qualification: string
+  completionYear: number
+  academicResults: string
+  activities?: string | null
+  testScores?: string | null
+  personalStatement?: string | null
+  confirmedAccuracy: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApplicationCreateOrConnectWithoutEventsInput = {
+  where: Prisma.ApplicationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ApplicationCreateWithoutEventsInput, Prisma.ApplicationUncheckedCreateWithoutEventsInput>
+}
+
+export type ApplicationUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.ApplicationUpdateWithoutEventsInput, Prisma.ApplicationUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.ApplicationCreateWithoutEventsInput, Prisma.ApplicationUncheckedCreateWithoutEventsInput>
+  where?: Prisma.ApplicationWhereInput
+}
+
+export type ApplicationUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.ApplicationWhereInput
+  data: Prisma.XOR<Prisma.ApplicationUpdateWithoutEventsInput, Prisma.ApplicationUncheckedUpdateWithoutEventsInput>
+}
+
+export type ApplicationUpdateWithoutEventsInput = {
+  owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  program?: Prisma.StringFieldUpdateOperationsInput | string
+  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
+  intendedIntake?: Prisma.EnumIntendedIntakeFieldUpdateOperationsInput | $Enums.IntendedIntake
+  previousSchool?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.StringFieldUpdateOperationsInput | string
+  completionYear?: Prisma.IntFieldUpdateOperationsInput | number
+  academicResults?: Prisma.StringFieldUpdateOperationsInput | string
+  activities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  testScores?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAccuracy?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ApplicationUncheckedUpdateWithoutEventsInput = {
+  owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offerConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  program?: Prisma.StringFieldUpdateOperationsInput | string
+  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
+  intendedIntake?: Prisma.EnumIntendedIntakeFieldUpdateOperationsInput | $Enums.IntendedIntake
+  previousSchool?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.StringFieldUpdateOperationsInput | string
+  completionYear?: Prisma.IntFieldUpdateOperationsInput | number
+  academicResults?: Prisma.StringFieldUpdateOperationsInput | string
+  activities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  testScores?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAccuracy?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
+/**
+ * Count Type ApplicationCountOutputType
+ */
+
+export type ApplicationCountOutputType = {
+  events: number
+}
+
+export type ApplicationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  events?: boolean | ApplicationCountOutputTypeCountEventsArgs
+}
+
+/**
+ * ApplicationCountOutputType without action
+ */
+export type ApplicationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationCountOutputType
+   */
+  select?: Prisma.ApplicationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ApplicationCountOutputType without action
+ */
+export type ApplicationCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApplicationEventWhereInput
+}
+
 
 export type ApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  owner?: boolean
+  offerConfirmed?: boolean
   id?: boolean
   status?: boolean
   firstName?: boolean
@@ -772,9 +997,13 @@ export type ApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   confirmedAccuracy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  events?: boolean | Prisma.Application$eventsArgs<ExtArgs>
+  _count?: boolean | Prisma.ApplicationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["application"]>
 
 export type ApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  owner?: boolean
+  offerConfirmed?: boolean
   id?: boolean
   status?: boolean
   firstName?: boolean
@@ -800,6 +1029,8 @@ export type ApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
 }, ExtArgs["result"]["application"]>
 
 export type ApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  owner?: boolean
+  offerConfirmed?: boolean
   id?: boolean
   status?: boolean
   firstName?: boolean
@@ -825,6 +1056,8 @@ export type ApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 }, ExtArgs["result"]["application"]>
 
 export type ApplicationSelectScalar = {
+  owner?: boolean
+  offerConfirmed?: boolean
   id?: boolean
   status?: boolean
   firstName?: boolean
@@ -849,12 +1082,22 @@ export type ApplicationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "status" | "firstName" | "lastName" | "dateOfBirth" | "nationality" | "email" | "phone" | "address" | "program" | "studyLevel" | "intendedIntake" | "previousSchool" | "qualification" | "completionYear" | "academicResults" | "activities" | "testScores" | "personalStatement" | "confirmedAccuracy" | "createdAt" | "updatedAt", ExtArgs["result"]["application"]>
+export type ApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"owner" | "offerConfirmed" | "id" | "status" | "firstName" | "lastName" | "dateOfBirth" | "nationality" | "email" | "phone" | "address" | "program" | "studyLevel" | "intendedIntake" | "previousSchool" | "qualification" | "completionYear" | "academicResults" | "activities" | "testScores" | "personalStatement" | "confirmedAccuracy" | "createdAt" | "updatedAt", ExtArgs["result"]["application"]>
+export type ApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  events?: boolean | Prisma.Application$eventsArgs<ExtArgs>
+  _count?: boolean | Prisma.ApplicationCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type ApplicationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ApplicationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $ApplicationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Application"
-  objects: {}
+  objects: {
+    events: Prisma.$ApplicationEventPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    owner: string | null
+    offerConfirmed: boolean
     id: string
     status: $Enums.ApplicationStatus
     firstName: string
@@ -960,8 +1203,8 @@ export interface ApplicationDelegate<ExtArgs extends runtime.Types.Extensions.In
    * // Get first 10 Applications
    * const applications = await prisma.application.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const applicationWithIdOnly = await prisma.application.findMany({ select: { id: true } })
+   * // Only select the `owner`
+   * const applicationWithOwnerOnly = await prisma.application.findMany({ select: { owner: true } })
    * 
    */
   findMany<T extends ApplicationFindManyArgs>(args?: Prisma.SelectSubset<T, ApplicationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1005,9 +1248,9 @@ export interface ApplicationDelegate<ExtArgs extends runtime.Types.Extensions.In
    *   ]
    * })
    * 
-   * // Create many Applications and only return the `id`
-   * const applicationWithIdOnly = await prisma.application.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many Applications and only return the `owner`
+   * const applicationWithOwnerOnly = await prisma.application.createManyAndReturn({
+   *   select: { owner: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1096,9 +1339,9 @@ export interface ApplicationDelegate<ExtArgs extends runtime.Types.Extensions.In
    *   ]
    * })
    * 
-   * // Update zero or more Applications and only return the `id`
-   * const applicationWithIdOnly = await prisma.application.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more Applications and only return the `owner`
+   * const applicationWithOwnerOnly = await prisma.application.updateManyAndReturn({
+   *   select: { owner: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1271,6 +1514,7 @@ readonly fields: ApplicationFieldRefs;
  */
 export interface Prisma__ApplicationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  events<T extends Prisma.Application$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Application$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1300,6 +1544,8 @@ export interface Prisma__ApplicationClient<T, Null = never, ExtArgs extends runt
  * Fields of the Application model
  */
 export interface ApplicationFieldRefs {
+  readonly owner: Prisma.FieldRef<"Application", 'String'>
+  readonly offerConfirmed: Prisma.FieldRef<"Application", 'Boolean'>
   readonly id: Prisma.FieldRef<"Application", 'String'>
   readonly status: Prisma.FieldRef<"Application", 'ApplicationStatus'>
   readonly firstName: Prisma.FieldRef<"Application", 'String'>
@@ -1339,6 +1585,10 @@ export type ApplicationFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
+  /**
    * Filter, which Application to fetch.
    */
   where: Prisma.ApplicationWhereUniqueInput
@@ -1357,6 +1607,10 @@ export type ApplicationFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
+  /**
    * Filter, which Application to fetch.
    */
   where: Prisma.ApplicationWhereUniqueInput
@@ -1374,6 +1628,10 @@ export type ApplicationFindFirstArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the Application
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
   /**
    * Filter, which Application to fetch.
    */
@@ -1423,6 +1681,10 @@ export type ApplicationFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
+  /**
    * Filter, which Application to fetch.
    */
   where?: Prisma.ApplicationWhereInput
@@ -1470,6 +1732,10 @@ export type ApplicationFindManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the Application
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
   /**
    * Filter, which Applications to fetch.
    */
@@ -1519,6 +1785,10 @@ export type ApplicationCreateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
+  /**
    * The data needed to create a Application.
    */
   data: Prisma.XOR<Prisma.ApplicationCreateInput, Prisma.ApplicationUncheckedCreateInput>
@@ -1566,6 +1836,10 @@ export type ApplicationUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Application
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
   /**
    * The data needed to update a Application.
    */
@@ -1633,6 +1907,10 @@ export type ApplicationUpsertArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
+  /**
    * The filter to search for the Application to update in case it exists.
    */
   where: Prisma.ApplicationWhereUniqueInput
@@ -1659,6 +1937,10 @@ export type ApplicationDeleteArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
+  /**
    * Filter which Application to delete.
    */
   where: Prisma.ApplicationWhereUniqueInput
@@ -1679,6 +1961,30 @@ export type ApplicationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Application.events
+ */
+export type Application$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationEvent
+   */
+  select?: Prisma.ApplicationEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApplicationEvent
+   */
+  omit?: Prisma.ApplicationEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationEventInclude<ExtArgs> | null
+  where?: Prisma.ApplicationEventWhereInput
+  orderBy?: Prisma.ApplicationEventOrderByWithRelationInput | Prisma.ApplicationEventOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationEventScalarFieldEnum | Prisma.ApplicationEventScalarFieldEnum[]
+}
+
+/**
  * Application without action
  */
 export type ApplicationDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1690,4 +1996,8 @@ export type ApplicationDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Application
    */
   omit?: Prisma.ApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
 }

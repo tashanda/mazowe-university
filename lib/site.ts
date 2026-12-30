@@ -1,13 +1,11 @@
 export const siteConfig = {
-  name: 'Mazowe University of Agricultural Science',
-  shortName: 'Mazowe University',
-  abbreviation: 'MUAS',
+  name: 'Mazowe College',
+  shortName: 'Mazowe College',
+  abbreviation: 'MC',
   location: 'Mazowe District, Zimbabwe',
   status: 'Proposed institution — currently under development',
   tagline:
     'Advancing agriculture through education, applied research, and community.',
-  email: 'info@mazoweuniversity.ac.zw',
-  phone: '+263 (0) 000 000 000',
 } as const
 
 export type NavItem = {

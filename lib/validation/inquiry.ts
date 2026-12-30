@@ -9,11 +9,11 @@ export const interests = [
 ] as const
 
 export const InquirySchema = z.object({
-  firstName: z.string().min(1, 'First name is required'),
-  lastName: z.string().min(1, 'Last name is required'),
-  email: z.string().email('Invalid email address'),
-  phone: z.string().optional().nullable(),
-  interest: z.enum([...interests] as any),
+  firstName: z.string().trim().max(100).min(1, 'First name is required'),
+  lastName: z.string().trim().max(100).min(1, 'Last name is required'),
+  email: z.string().trim().max(320).email('Invalid email address'),
+  phone: z.string().max(50).optional().nullable(),
+  interest: z.enum(interests),
   message: z.string().max(2000).optional().nullable(),
 })
 

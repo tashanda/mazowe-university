@@ -10,7 +10,7 @@ import { CtaSection } from '@/components/cta-section'
 export const metadata: Metadata = {
   title: 'Research',
   description:
-    'Discover the intended research themes at Mazowe University of Agricultural Science, focused on applied agricultural science, food security, and sustainable farming. Research priorities are proposed and under development.',
+    'Discover the intended research themes at Mazowe College, focused on applied agricultural science, food security, and sustainable farming. Research priorities are proposed and under development.',
 }
 
 const themes = [
@@ -115,7 +115,7 @@ export default function ResearchPage() {
               No research outputs to report yet
             </h2>
             <p className="max-w-3xl text-base leading-relaxed text-pretty text-muted-foreground">
-              As a proposed institution, the university has not yet conducted
+              As a proposed institution, the college has not yet conducted
               research or produced findings. This page describes intended
               priorities only. We will not present planned work as completed,
               and any future results will be reported transparently.

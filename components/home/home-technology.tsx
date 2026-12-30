@@ -9,7 +9,7 @@ export function HomeTechnology() {
           <SectionHeading
             eyebrow="Technology as an enabler"
             title="Agriculture leads. Technology supports."
-            description="We are not a technology company. Mazowe University is an agricultural institution that intends to use technology — including artificial intelligence — as a practical tool to strengthen teaching, research, and farming outcomes."
+            description="We are not a technology company. Mazowe College is an agricultural institution that intends to use technology — including artificial intelligence — as a practical tool to strengthen teaching, research, and farming outcomes."
           />
 
           <div className="flex flex-col gap-6">

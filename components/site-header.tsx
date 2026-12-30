@@ -45,7 +45,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <ActionLink href="/apply" size="sm" variant="primary">
-            Apply Now
+            Applicant portal
           </ActionLink>
         </div>
 
@@ -100,7 +100,7 @@ export function SiteHeader() {
               className="mt-2"
               onClick={() => setOpen(false)}
             >
-              Apply Now
+              Applicant portal
             </ActionLink>
           </nav>
         </div>

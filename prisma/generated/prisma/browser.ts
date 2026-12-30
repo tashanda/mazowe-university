@@ -27,3 +27,23 @@ export type Inquiry = Prisma.InquiryModel
  * 
  */
 export type Application = Prisma.ApplicationModel
+/**
+ * Model Draft
+ * 
+ */
+export type Draft = Prisma.DraftModel
+/**
+ * Model ApplicationEvent
+ * 
+ */
+export type ApplicationEvent = Prisma.ApplicationEventModel
+/**
+ * Model Intake
+ * 
+ */
+export type Intake = Prisma.IntakeModel
+/**
+ * Model Homepage
+ * 
+ */
+export type Homepage = Prisma.HomepageModel

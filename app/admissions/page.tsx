@@ -8,7 +8,7 @@ import { StatusBadge } from '@/components/status-badge'
 
 export const metadata: Metadata = {
   title: 'Admissions',
-  description: 'Apply for admission to Mazowe University of Agricultural Science for the August 2027 intake.',
+  description: 'Check admissions requirements and intake availability at Mazowe College.',
 }
 
 const steps = [
@@ -21,16 +21,16 @@ export default function AdmissionsPage() {
   return (
     <>
       <PageHeader
-        badge="Applications open"
+        badge="Prospective students"
         eyebrow="Admissions"
-        title="Apply for the August 2027 intake"
-        description="Formal applications are open for the university's approved V1 program choices at associate and bachelor's study levels."
+        title="Applying to Mazowe College"
+        description="August 2027 is the proposed first intake. Check the applicant portal for current availability and entry requirements."
       />
       <Section>
         <SectionHeading
           eyebrow="Application process"
           title="A clear path from application to review"
-          description="Submit one complete and accurate application. Transcript and document uploads are not required in this first application phase."
+          description="Submit one complete and accurate application. Keep your results available. Staff may request additional information in the portal."
         />
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {steps.map((step, index) => (
@@ -48,13 +48,13 @@ export default function AdmissionsPage() {
       <Section className="border-t border-border bg-secondary/30">
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <StatusBadge tone="green">August 2027</StatusBadge>
+            <StatusBadge tone="green">Proposed · August 2027</StatusBadge>
             <h2 className="mt-5 text-3xl font-semibold tracking-tight">Start your formal application</h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-              Mazowe University remains a proposed institution progressing through development and regulatory processes. Applications are being accepted for the intended August 2027 intake, subject to institutional readiness and applicable approvals.
+              Mazowe College remains a proposed institution progressing through development and regulatory processes. Only offerings listed as open in the portal are accepting applications.
             </p>
           </div>
-          <ActionLink href="/apply" variant="primary" size="lg">Apply Now</ActionLink>
+          <ActionLink href="/apply" variant="primary" size="lg">Applicant portal</ActionLink>
         </div>
       </Section>
     </>

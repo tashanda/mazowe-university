@@ -9,7 +9,7 @@ const phases = [
     tone: 'green' as const,
     title: 'Vision & planning',
     description:
-      'Defining the academic vision, proposed programs, and institutional framework for the university.',
+      'Defining the academic vision, proposed programs, and institutional framework for the college.',
   },
   {
     phase: 'Phase 2',
@@ -45,7 +45,7 @@ export function HomeRoadmap() {
           <div className="flex flex-col gap-8">
             <SectionHeading
               eyebrow="Where we are"
-              title="A university being built in phases"
+              title="A college being built in phases"
               description="We are transparent about our stage of development. The following phases outline our intended path — timelines and outcomes are subject to approvals and available resources."
             />
 

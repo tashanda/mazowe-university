@@ -10,7 +10,7 @@ import { StatusBadge } from '@/components/status-badge'
 export const metadata: Metadata = {
   title: 'About & Vision',
   description:
-    'Learn about the proposed vision, mission, and guiding values of Mazowe University of Agricultural Science, a university under development in Mazowe District, Zimbabwe.',
+    'Learn about the proposed vision, mission, and guiding values of Mazowe College, a college under development in Mazowe District, Zimbabwe.',
 }
 
 const values = [
@@ -45,9 +45,9 @@ export default function AboutPage() {
     <>
       <PageHeader
         badge="Proposed institution"
-        eyebrow="About the university"
-        title="A university being built for agriculture and national development"
-        description="Mazowe University of Agricultural Science is a proposed institution in Mazowe District, Zimbabwe. This page describes our intended vision and values as we work toward establishment."
+        eyebrow="About the college"
+        title="A college being built for agriculture and national development"
+        description="Mazowe College is a proposed institution in Mazowe District, Zimbabwe. This page describes our intended vision and values as we work toward establishment."
       />
 
       <Section>
@@ -59,7 +59,7 @@ export default function AboutPage() {
             />
             <div className="flex flex-col gap-4 text-base leading-relaxed text-muted-foreground md:text-lg">
               <p>
-                We envision a university where agricultural education, applied
+                We envision a college where agricultural education, applied
                 research, and community extension work together to strengthen
                 food security and support Zimbabwe&apos;s long-term
                 development.
@@ -92,7 +92,7 @@ export default function AboutPage() {
         <SectionHeading
           eyebrow="What guides us"
           title="Our guiding values"
-          description="These principles are intended to shape how the university is built and how it will operate once established."
+          description="These principles are intended to shape how the college is built and how it will operate once established."
         />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value) => (
@@ -118,7 +118,7 @@ export default function AboutPage() {
         <FeatureSplit
           eyebrow="Our location"
           title="Rooted in Mazowe District"
-          description="Mazowe District is one of Zimbabwe's important agricultural regions. The proposed university is intended to draw on this agricultural heritage while contributing new knowledge, skills, and opportunities to the community around it."
+          description="Mazowe District is one of Zimbabwe's important agricultural regions. The proposed college is intended to draw on this agricultural heritage while contributing new knowledge, skills, and opportunities to the community around it."
           points={[
             'Situated within a productive agricultural landscape',
             'Intended to serve local farmers and rural communities',
@@ -130,7 +130,7 @@ export default function AboutPage() {
       </Section>
 
       <CtaSection
-        title="Help shape the future of the university"
+        title="Help shape the future of the college"
         description="We welcome interest from prospective students, partners, researchers, and supporters who share our commitment to agriculture and national development."
       />
     </>

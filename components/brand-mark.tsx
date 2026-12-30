@@ -46,7 +46,7 @@ export function BrandMark({
               inverted ? 'text-primary-foreground' : 'text-foreground',
             )}
           >
-            Mazowe University
+            Mazowe College
           </span>
           <span
             className={cn(
@@ -54,7 +54,7 @@ export function BrandMark({
               inverted ? 'text-primary-foreground/70' : 'text-muted-foreground',
             )}
           >
-            of Agricultural Science
+            Agricultural Sciences
           </span>
         </span>
       )}
