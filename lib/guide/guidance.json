@@ -1,0 +1,50 @@
+[
+  {
+    "id": "apply",
+    "title": "How do I apply?",
+    "answer": "Check the applicant portal for availability and entry requirements. When an intake opens, sign in, complete the form, review your answers and submit. Keep the reference.",
+    "source": "/apply"
+  },
+  {
+    "id": "status",
+    "title": "Check my status",
+    "answer": "Sign in with the email you used to apply. Your reference, messages and decision appear in the portal. I cannot access your records.",
+    "source": "/apply"
+  },
+  {
+    "id": "study",
+    "title": "Which programmes are planned?",
+    "answer": "Our plans include crop and soil science, livestock, agricultural engineering and agribusiness. The academics page describes proposed areas. Check the portal for approved offerings.",
+    "source": "/academics"
+  },
+  {
+    "id": "draft",
+    "title": "How do I save a draft?",
+    "answer": "Choose Save draft before you leave. Sign in with the same email to resume. Enter academic results as text. The current form does not accept document uploads.",
+    "source": "/apply"
+  },
+  {
+    "id": "location",
+    "title": "Where is the college?",
+    "answer": "Mazowe College is a proposed institution in Mazowe District, Zimbabwe. Confirm visit arrangements before travelling.",
+    "source": "/about"
+  },
+  {
+    "id": "login",
+    "title": "Sign-in help",
+    "answer": "Use the email code on the applicant portal. Check your spam folder or request a new code. Never share a code in chat.",
+    "source": "/apply"
+  },
+  {
+    "id": "contact",
+    "title": "Contact staff",
+    "answer": "Use the contact page for available ways to reach the college. Keep personal records out of chat.",
+    "source": "/contact"
+  },
+  {
+    "id": "privacy",
+    "title": "Privacy",
+    "answer": "Consult the college privacy notice before sharing personal information.",
+    "source": "/privacy"
+  }
+]

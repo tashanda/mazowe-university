@@ -36,6 +36,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec prisma generate
       - run: pnpm run lint
+      - name: Verify AI routing and privacy regression reports
+        run: |
+          node ai/evaluate.mjs --write
+          node ai/evaluate.mjs --holdout --write
+          git diff --exit-code -- ai/report.json ai/development.json
       - run: pnpm exec tsc --noEmit
       - run: |
           python -m venv "$RUNNER_TEMP/browser"

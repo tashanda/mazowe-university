@@ -1,5 +1,11 @@
 # Mazowe College
 
+## Machine learning demo
+
+[Model card and evaluation](ai/README.md) · [Interactive demo screenshot](docs/images/guide-lab.png) · [Python training](ai/train.py) · [TypeScript inference](lib/guide/predict.ts)
+
+Open **/guide-lab** to explore the browser-based admissions guide. On 32 synthetic held-out questions within scope, the linear SVM pipeline routed 27 correctly compared with 22 for the earlier Naive Bayes guide. The lab also shows where the system fails and when it refers questions to staff.
+
 ## Admissions platform
 
 [Desktop preview](docs/images/home.png) · [Mobile preview](docs/images/mobile.png) · [Delivery guide](docs/DELIVERY.md) · [Release checks](docs/RELEASE.md)
@@ -26,7 +32,7 @@ Next.js 16 App Router, React 19, Tailwind, PostgreSQL, Prisma 7 and Supabase Aut
 - Open /admin/login with a staff account. Use /admin/homepage to edit the headline and introduction and /admin/intake for approved offerings, admission rules, contact email and privacy text. Saving a privacy notice enables enquiries. Check a verified staff member is monitoring them before publication.
 - /apply handles new and returning applicants by verified email code. It supports one August 2027 record per account, manual draft saving, review, a receipt, messages, replies and offer confirmation. /privacy displays the staff-authored notice.
 - /admin/applications supports search, filters and review. Start review before requesting information or posting a final decision. All messages are applicant-visible. An applicant reply returns the case to review. Final decisions are locked. Offer confirmation records intent only. /admin/inquiries tracks follow-up.
-- Ask Mazowe runs a small local statistical topic classifier against fixed FAQ answers in components/college-guide.tsx. It has no access to application data. Review answers and proposed programmes before launch.
+- Ask Mazowe runs a local linear support vector machine against fixed FAQ answers in lib/guide/guidance.json. It has no access to application data. Review answers and proposed programmes before launch.
 
 ## Setup
 

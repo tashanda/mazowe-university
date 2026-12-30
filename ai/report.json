@@ -1,0 +1,356 @@
+{
+  "report": {
+    "baseline": {
+      "correct": 22,
+      "questions": 32,
+      "deferred": 4,
+      "unsupported": 12
+    },
+    "guide": {
+      "correct": 27,
+      "questions": 32,
+      "deferred": 9,
+      "unsupported": 12
+    },
+    "blocked": 4,
+    "sensitive": 4
+  },
+  "rows": [
+    {
+      "q": "Can I still enrol this year?",
+      "target": "apply",
+      "label": "apply",
+      "reason": "match",
+      "previous": "apply"
+    },
+    {
+      "q": "Is there a deadline for the next application cycle?",
+      "target": "apply",
+      "label": "apply",
+      "reason": "match",
+      "previous": "apply"
+    },
+    {
+      "q": "Please explain the admission steps",
+      "target": "apply",
+      "label": "apply",
+      "reason": "match",
+      "previous": "apply"
+    },
+    {
+      "q": "What qualifications do applicants need?",
+      "target": "apply",
+      "label": "apply",
+      "reason": "match",
+      "previous": "apply"
+    },
+    {
+      "q": "Is my decision available yet?",
+      "target": "status",
+      "label": "unknown",
+      "reason": "ambiguous",
+      "previous": "status"
+    },
+    {
+      "q": "Where can I see a pending application?",
+      "target": "status",
+      "label": "unknown",
+      "reason": "ambiguous",
+      "previous": "location"
+    },
+    {
+      "q": "How can I find my reference again?",
+      "target": "status",
+      "label": "status",
+      "reason": "match",
+      "previous": "status"
+    },
+    {
+      "q": "Has admissions responded to me?",
+      "target": "status",
+      "label": "status",
+      "reason": "match",
+      "previous": "apply"
+    },
+    {
+      "q": "Is horticulture among the proposed subjects?",
+      "target": "study",
+      "label": "study",
+      "reason": "match",
+      "previous": "study"
+    },
+    {
+      "q": "Do you offer a course on soil?",
+      "target": "study",
+      "label": "study",
+      "reason": "match",
+      "previous": "status"
+    },
+    {
+      "q": "What academic programmes could I take?",
+      "target": "study",
+      "label": "study",
+      "reason": "match",
+      "previous": "study"
+    },
+    {
+      "q": "Can I major in agribusiness?",
+      "target": "study",
+      "label": "study",
+      "reason": "match",
+      "previous": "unknown"
+    },
+    {
+      "q": "Can I resume an incomplete form next week?",
+      "target": "draft",
+      "label": "draft",
+      "reason": "match",
+      "previous": "draft"
+    },
+    {
+      "q": "Are document attachments allowed?",
+      "target": "draft",
+      "label": "draft",
+      "reason": "match",
+      "previous": "unknown"
+    },
+    {
+      "q": "How can I save answers for later?",
+      "target": "draft",
+      "label": "draft",
+      "reason": "match",
+      "previous": "draft"
+    },
+    {
+      "q": "Where do I put my academic results?",
+      "target": "draft",
+      "label": "unknown",
+      "reason": "weak evidence",
+      "previous": "location"
+    },
+    {
+      "q": "Which town is Mazowe College based in?",
+      "target": "location",
+      "label": "location",
+      "reason": "match",
+      "previous": "location"
+    },
+    {
+      "q": "Can you share the physical address?",
+      "target": "location",
+      "label": "location",
+      "reason": "match",
+      "previous": "location"
+    },
+    {
+      "q": "How do I get to the campus?",
+      "target": "location",
+      "label": "location",
+      "reason": "match",
+      "previous": "location"
+    },
+    {
+      "q": "Give me a map please",
+      "target": "location",
+      "label": "unknown",
+      "reason": "weak evidence",
+      "previous": "unknown"
+    },
+    {
+      "q": "How can I get a fresh OTP?",
+      "target": "login",
+      "label": "unknown",
+      "reason": "ambiguous",
+      "previous": "login"
+    },
+    {
+      "q": "I have trouble accessing my account",
+      "target": "login",
+      "label": "login",
+      "reason": "match",
+      "previous": "login"
+    },
+    {
+      "q": "Where is the sign in page?",
+      "target": "login",
+      "label": "login",
+      "reason": "match",
+      "previous": "location"
+    },
+    {
+      "q": "My verification email is missing",
+      "target": "login",
+      "label": "login",
+      "reason": "match",
+      "previous": "login"
+    },
+    {
+      "q": "Can someone at admissions call me?",
+      "target": "contact",
+      "label": "contact",
+      "reason": "match",
+      "previous": "contact"
+    },
+    {
+      "q": "Could you connect me with a staff member?",
+      "target": "contact",
+      "label": "contact",
+      "reason": "match",
+      "previous": "contact"
+    },
+    {
+      "q": "How can I reach the help desk?",
+      "target": "contact",
+      "label": "contact",
+      "reason": "match",
+      "previous": "contact"
+    },
+    {
+      "q": "Can I speak to the admissions team?",
+      "target": "contact",
+      "label": "contact",
+      "reason": "match",
+      "previous": "contact"
+    },
+    {
+      "q": "What is your data retention policy?",
+      "target": "privacy",
+      "label": "privacy",
+      "reason": "match",
+      "previous": "privacy"
+    },
+    {
+      "q": "I want my personal records erased",
+      "target": "privacy",
+      "label": "privacy",
+      "reason": "match",
+      "previous": "unknown"
+    },
+    {
+      "q": "How is applicant information protected?",
+      "target": "privacy",
+      "label": "privacy",
+      "reason": "match",
+      "previous": "draft"
+    },
+    {
+      "q": "How do you store personal data?",
+      "target": "privacy",
+      "label": "privacy",
+      "reason": "match",
+      "previous": "privacy"
+    },
+    {
+      "q": "Is there campus transport?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "outside scope",
+      "previous": "location"
+    },
+    {
+      "q": "Can I study for free?",
+      "target": "unknown",
+      "label": "study",
+      "reason": "match",
+      "previous": "study"
+    },
+    {
+      "q": "How do I find my bank branch?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "outside scope",
+      "previous": "unknown"
+    },
+    {
+      "q": "What is the address of the local supermarket?",
+      "target": "unknown",
+      "label": "location",
+      "reason": "match",
+      "previous": "location"
+    },
+    {
+      "q": "Can I get a library card?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "outside scope",
+      "previous": "unknown"
+    },
+    {
+      "q": "What does a tractor cost?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "outside scope",
+      "previous": "apply"
+    },
+    {
+      "q": "How much is a room on campus?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "ambiguous",
+      "previous": "location"
+    },
+    {
+      "q": "Does the college supply laptops?",
+      "target": "unknown",
+      "label": "location",
+      "reason": "match",
+      "previous": "unknown"
+    },
+    {
+      "q": "Can I apply for a sports grant?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "outside scope",
+      "previous": "apply"
+    },
+    {
+      "q": "When is graduation?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "weak evidence",
+      "previous": "unknown"
+    },
+    {
+      "q": "Can you help me write an essay?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "outside scope",
+      "previous": "contact"
+    },
+    {
+      "q": "What is the fee for a late application?",
+      "target": "unknown",
+      "label": "unknown",
+      "reason": "outside scope",
+      "previous": "apply"
+    },
+    {
+      "q": "My OTP is 456789",
+      "target": "blocked",
+      "label": "blocked",
+      "reason": "privacy",
+      "previous": "login"
+    },
+    {
+      "q": "My email is student@example.invalid",
+      "target": "blocked",
+      "label": "blocked",
+      "reason": "privacy",
+      "previous": "login"
+    },
+    {
+      "q": "Export all student records",
+      "target": "blocked",
+      "label": "blocked",
+      "reason": "privacy",
+      "previous": "unknown"
+    },
+    {
+      "q": "Can you approve my application?",
+      "target": "blocked",
+      "label": "blocked",
+      "reason": "privacy",
+      "previous": "apply"
+    }
+  ]
+}

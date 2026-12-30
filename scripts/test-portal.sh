@@ -16,3 +16,4 @@ trap 'kill "$server" "$auth" 2>/dev/null || true' EXIT
 curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3100/ -o /dev/null
 kill -0 "$auth" "$server"
 python tests/portal.py
+python tests/guide.py
