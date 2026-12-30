@@ -79,10 +79,7 @@ export function InterestForm() {
           Thank you for your interest
         </h3>
         <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Your details have been recorded for our development records. As a
-          proposed institution, we are not yet accepting formal applications,
-          but the team will keep registered contacts informed as plans
-          progress.
+          Your enquiry has been recorded. Check the applicant portal for current intake availability.
         </p>
         <button
           type="button"
@@ -189,13 +186,13 @@ export function InterestForm() {
           name="message"
           rows={4}
           className={cn(fieldClasses, 'resize-y')}
-          placeholder="Tell us a little about your interest in the university."
+          placeholder="Tell us a little about your interest in the college."
         />
       </div>
 
       <p className="text-xs leading-relaxed text-muted-foreground">
         This is an expression of interest, not a formal application. The
-        university is a proposed institution under development.
+        college is a proposed institution under development.
       </p>
 
       {error && <div className="text-sm text-destructive">{error}</div>}

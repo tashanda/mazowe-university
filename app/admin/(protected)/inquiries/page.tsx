@@ -1,3 +1,14 @@
+import { revalidatePath } from 'next/cache'
+import { viewer } from '@/lib/portal'
+import { z } from 'zod'
+async function changeInquiry(form: FormData) {
+  'use server'
+  if (!(await viewer())?.admin) throw Error('Unauthorized')
+  const status = z.enum(['NEW', 'CONTACTED', 'QUALIFIED', 'CLOSED']).parse(form.get('status'))
+  await prisma.inquiry.update({ where: { id: String(form.get('id')) }, data: { status } })
+  revalidatePath('/admin/inquiries')
+}
+import { requireAdmin } from '@/lib/supabase/authorization'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
@@ -23,10 +34,12 @@ const dateFormatter = new Intl.DateTimeFormat('en-ZW', {
   timeZone: 'Africa/Harare',
 })
 
-async function getInquiries() {
+async function getInquiries(page: number) {
   try {
     const inquiries = await prisma.inquiry.findMany({
-      orderBy: { createdAt: 'desc' },
+      skip: (page - 1) * 25,
+      take: 25,
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       select: {
         id: true,
         firstName: true,
@@ -47,8 +60,15 @@ async function getInquiries() {
   }
 }
 
-export default async function AdminInquiriesPage() {
-  const { inquiries, failed } = await getInquiries()
+export default async function AdminInquiriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>
+}) {
+  await requireAdmin()
+  const page = Math.max(1, Math.min(100000, parseInt((await searchParams).page || '1') || 1))
+  const pageURL = (n: number) => '?page=' + n
+  const { inquiries, failed } = await getInquiries(page)
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -60,9 +80,7 @@ export default async function AdminInquiriesPage() {
           >
             Admin home
           </Link>
-          <p className="mt-5 text-sm font-medium uppercase tracking-[0.18em] text-primary">
-            Mazowe University
-          </p>
+          <p className="mt-5 text-sm font-medium uppercase tracking-[0.18em] text-primary">Mazowe College</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Inquiries</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
             Read-only submissions received through the public interest form.
@@ -71,7 +89,9 @@ export default async function AdminInquiriesPage() {
 
         {!failed && (
           <div className="mt-5 rounded-lg border border-border bg-card px-4 py-3 sm:mt-0 sm:text-right">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Total inquiries</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Total inquiries
+            </p>
             <p className="mt-1 text-2xl font-semibold" aria-label={`${inquiries.length} total inquiries`}>
               {inquiries.length}
             </p>
@@ -80,7 +100,9 @@ export default async function AdminInquiriesPage() {
       </header>
 
       <section className="py-8" aria-labelledby="inquiry-list-heading">
-        <h2 id="inquiry-list-heading" className="sr-only">Submitted inquiries</h2>
+        <h2 id="inquiry-list-heading" className="sr-only">
+          Submitted inquiries
+        </h2>
 
         {failed ? (
           <div role="alert" className="rounded-xl border border-destructive/25 bg-destructive/5 p-6">
@@ -107,11 +129,17 @@ export default async function AdminInquiriesPage() {
                         {inquiry.firstName} {inquiry.lastName}
                       </h2>
                       <div className="mt-2 flex flex-col gap-1 text-sm sm:flex-row sm:flex-wrap sm:gap-x-4">
-                        <a className="break-all text-primary underline-offset-4 hover:underline" href={`mailto:${inquiry.email}`}>
+                        <a
+                          className="break-all text-primary underline-offset-4 hover:underline"
+                          href={`mailto:${inquiry.email}`}
+                        >
                           {inquiry.email}
                         </a>
                         {inquiry.phone && (
-                          <a className="text-muted-foreground underline-offset-4 hover:underline" href={`tel:${inquiry.phone}`}>
+                          <a
+                            className="text-muted-foreground underline-offset-4 hover:underline"
+                            href={`tel:${inquiry.phone}`}
+                          >
                             {inquiry.phone}
                           </a>
                         )}
@@ -127,13 +155,19 @@ export default async function AdminInquiriesPage() {
 
                   <dl className="mt-5 grid gap-4 border-t border-border pt-5 sm:grid-cols-2">
                     <div>
-                      <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Interest</dt>
+                      <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                        Interest
+                      </dt>
                       <dd className="mt-1 text-sm font-medium">{inquiry.interest}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Submitted</dt>
+                      <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                        Submitted
+                      </dt>
                       <dd className="mt-1 text-sm">
-                        <time dateTime={inquiry.createdAt.toISOString()}>{dateFormatter.format(inquiry.createdAt)}</time>
+                        <time dateTime={inquiry.createdAt.toISOString()}>
+                          {dateFormatter.format(inquiry.createdAt)}
+                        </time>
                       </dd>
                     </div>
                   </dl>
@@ -148,12 +182,28 @@ export default async function AdminInquiriesPage() {
                       </p>
                     </details>
                   )}
+                  <form action={changeInquiry} className="flex flex-wrap gap-4 py-3">
+                    <input type="hidden" name="id" value={inquiry.id} />
+                    <select name="status" aria-label="Inquiry status" defaultValue={inquiry.status}>
+                      {Object.entries(statusLabels).map(([k, v]) => (
+                        <option value={k} key={k}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                    <button className="underline">Update status</button>
+                  </form>
                 </article>
               </li>
             ))}
           </ol>
         )}
       </section>
+      <nav aria-label="Results" className="flex justify-between gap-4 py-6">
+        {page > 1 && <Link href={pageURL(page - 1)}>← Previous</Link>}
+        <span>Page {page}</span>
+        {inquiries.length === 25 && <Link href={pageURL(page + 1)}>Next →</Link>}
+      </nav>
     </main>
   )
 }

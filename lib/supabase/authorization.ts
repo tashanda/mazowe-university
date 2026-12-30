@@ -33,6 +33,8 @@ export async function requireAdmin() {
     redirect('/admin/login')
   }
 
+  const {data:{user},error}=await (await createClient()).auth.getUser()
+  if(error || !user || user.app_metadata.role!=="admin")redirect("/admin/login?error=not-authorized")
   if (!state.admin) {
     redirect('/admin/login?error=not-authorized')
   }

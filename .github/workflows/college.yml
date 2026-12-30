@@ -1,0 +1,110 @@
+name: College delivery
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  portal:
+    name: Admissions regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: mazowe_ci
+        ports: ['5478:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 4s --health-retries 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.17.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prisma generate
+      - run: pnpm run lint
+      - name: Verify AI routing and privacy regression reports
+        run: |
+          node ai/evaluate.mjs --write
+          node ai/evaluate.mjs --holdout --write
+          git diff --exit-code -- ai/report.json ai/development.json
+      - run: pnpm exec tsc --noEmit
+      - run: |
+          python -m venv "$RUNNER_TEMP/browser"
+          source "$RUNNER_TEMP/browser/bin/activate"
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          bash scripts/test-portal.sh
+
+  preview:
+    name: Preview container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.17.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prisma generate
+      - run: pnpm build
+      - run: bash scripts/check-preview.sh
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_CLOUD_PREVIEW == 'true'
+        run: docker save -o /tmp/preview.tar mazowe-preview:ci
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_CLOUD_PREVIEW == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: preview
+          path: /tmp/preview.tar
+          retention-days: 1
+
+  deploy:
+    name: Update private Cloud Run preview
+    needs: [portal, preview]
+    if: github.repository == 'tashanda/mazowe-university' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_CLOUD_PREVIEW == 'true'
+    runs-on: ubuntu-latest
+    environment: preview
+    concurrency: mazowe-private-preview
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: preview
+          path: /tmp
+      - run: docker load -i /tmp/preview.tar
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/914265764074/locations/global/workloadIdentityPools/mazowe-github/providers/college
+          service_account: mazowe-delivery@mazowe-college-platform.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+      - run: |
+          set -euo pipefail
+          host=africa-south1-docker.pkg.dev
+          image="$host/mazowe-college-platform/mazowe-preview/web:$GITHUB_SHA"
+          gcloud auth configure-docker "$host" --quiet
+          docker tag mazowe-preview:ci "$image"
+          docker push "$image"
+          gcloud run services update mazowe-college-preview --project=mazowe-college-platform \
+            --region=africa-south1 --image="$image" --quiet

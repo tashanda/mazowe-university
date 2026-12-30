@@ -21,7 +21,7 @@ export function HomeFocus() {
         <FeatureSplit
           reversed
           eyebrow="Community extension"
-          title="A university connected to its community"
+          title="A college connected to its community"
           description="Extension and outreach are central to the proposed mission. Planned programs aim to share knowledge directly with smallholder farmers and rural communities across Mazowe District and beyond."
           points={[
             'Proposed farmer training and knowledge-sharing programs',

@@ -45,8 +45,11 @@ model Inquiry {
 }
 
 model Application {
-  id                String            @id @default(cuid())
-  status            ApplicationStatus @default(SUBMITTED)
+  owner             String?            @unique
+  events            ApplicationEvent[]
+  offerConfirmed    Boolean            @default(false)
+  id                String             @id @default(cuid())
+  status            ApplicationStatus  @default(SUBMITTED)
   firstName         String
   lastName          String
   dateOfBirth       DateTime
@@ -65,6 +68,45 @@ model Application {
   testScores        String?
   personalStatement String?
   confirmedAccuracy Boolean
-  createdAt         DateTime          @default(now())
-  updatedAt         DateTime          @updatedAt
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Draft {
+  owner     String   @id
+  answers   Json
+  updatedAt DateTime @updatedAt
+}
+
+model ApplicationEvent {
+  id            String            @id @default(cuid())
+  applicationId String
+  application   Application       @relation(fields: [applicationId], references: [id])
+  actor         String
+  status        ApplicationStatus
+  message       String
+  createdAt     DateTime          @default(now())
+
+  @@index([applicationId, createdAt])
+}
+
+model Intake {
+  id           String   @id
+  open         Boolean  @default(false)
+  offerings    String[]
+  requirements String
+  email        String
+  privacy      String
+  updatedAt    DateTime @updatedAt
+  updatedBy    String
+}
+
+model Homepage {
+  id           String   @id
+  title        String
+  introduction String
+  updatedBy    String
+  updatedAt    DateTime @updatedAt
 }

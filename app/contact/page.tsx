@@ -1,5 +1,7 @@
+import {intake} from '@/lib/portal'
+export const dynamic='force-dynamic'
 import type { Metadata } from 'next'
-import { Mail, Phone, MapPin, Building2 } from 'lucide-react'
+import { MapPin, Building2 } from 'lucide-react'
 import { PageHeader } from '@/components/page-header'
 import { Section } from '@/components/section'
 import { SectionHeading } from '@/components/section-heading'
@@ -10,24 +12,12 @@ import { siteConfig } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Reach the development team behind the proposed Mazowe University of Agricultural Science for partnership, academic, and community enquiries.',
+    'Reach the development team behind the proposed Mazowe College for partnership, academic, and community enquiries.',
 }
 
 const channels = [
   {
-    icon: Mail,
-    label: 'General enquiries',
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-  },
-  {
-    icon: Phone,
-    label: 'Development office',
-    value: siteConfig.phone,
-    href: `tel:${siteConfig.phone.replace(/[^+\d]/g, '')}`,
-  },
-  {
-    icon: MapPin,
+    icon: MapPin, href: "",
     label: 'Proposed location',
     value: siteConfig.location,
   },
@@ -51,13 +41,14 @@ const offices = [
   },
 ]
 
-export default function ContactPage() {
+export default async function ContactPage() {
+ const settings=await intake()
   return (
     <>
       <PageHeader
         eyebrow="Contact"
         title="Get in touch with the development team"
-        description="Mazowe University of Agricultural Science is in active planning. We welcome enquiries from partners, educators, and community members who share our commitment to advancing agriculture."
+        description="Mazowe College is in active planning. We welcome enquiries from partners, educators, and community members who share our commitment to advancing agriculture."
       />
 
       <Section>
@@ -129,9 +120,8 @@ export default function ContactPage() {
 
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
               <StatusBadge className="mr-1 align-middle">Note</StatusBadge>
-              Contact details shown are placeholders for the proposed
-              institution and will be finalised as the university is
-              established.
+              Please avoid sharing identity documents or academic records here.
+              {settings?.email&&<a className="underline" href={'mailto:'+settings.email}>{settings.email}</a>}
             </p>
           </div>
 
@@ -144,7 +134,7 @@ export default function ContactPage() {
               project progresses.
             </p>
             <div className="mt-6">
-              <ContactForm />
+              {settings?.privacy?<ContactForm />:<p>Online enquiries are currently closed.</p>}
             </div>
           </div>
         </div>

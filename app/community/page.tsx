@@ -10,7 +10,7 @@ import { CtaSection } from '@/components/cta-section'
 export const metadata: Metadata = {
   title: 'Community Extension',
   description:
-    'Learn about the proposed community extension and outreach programs at Mazowe University of Agricultural Science, connecting research with farmers and rural communities.',
+    'Learn about the proposed community extension and outreach programs at Mazowe College, connecting research with farmers and rural communities.',
 }
 
 const programs = [
@@ -46,7 +46,7 @@ export default function CommunityPage() {
       <PageHeader
         badge="Proposed programs"
         eyebrow="Community & extension"
-        title="A university connected to its community"
+        title="A college connected to its community"
         description="Extension and outreach are central to our proposed mission. These planned programs are intended to share knowledge directly with farmers and rural communities across Mazowe District and beyond."
       />
 
@@ -69,7 +69,7 @@ export default function CommunityPage() {
         <SectionHeading
           eyebrow="Planned initiatives"
           title="How we intend to engage the community"
-          description="These proposed programs will be developed as the university is established. Availability will depend on facilities, staffing, and partnerships."
+          description="These proposed programs will be developed as the college is established. Availability will depend on facilities, staffing, and partnerships."
         />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {programs.map((program) => (

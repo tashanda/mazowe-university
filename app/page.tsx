@@ -1,3 +1,4 @@
+export const dynamic="force-dynamic"
 import { HomeHero } from '@/components/home/home-hero'
 import { HomePillars } from '@/components/home/home-pillars'
 import { HomeFocus } from '@/components/home/home-focus'

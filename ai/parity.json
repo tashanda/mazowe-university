@@ -1,0 +1,68 @@
+{
+  "check my status": {
+    "apply": -1.1304527,
+    "contact": -0.933657,
+    "draft": -1.10257,
+    "location": -0.9525089,
+    "login": -1.0002255,
+    "privacy": -0.9719755,
+    "status": 0.6400567,
+    "study": -0.9340057,
+    "unknown": -0.7669723
+  },
+  "crop science": {
+    "apply": -0.9990932,
+    "contact": -0.9860716,
+    "draft": -0.9544931,
+    "location": -0.9864812,
+    "login": -0.9707968,
+    "privacy": -1.0085148,
+    "status": -0.9068816,
+    "study": 0.4122997,
+    "unknown": -0.6285941
+  },
+  "email code": {
+    "apply": -1.3134326,
+    "contact": -0.567979,
+    "draft": -1.0270829,
+    "location": -1.233873,
+    "login": 0.632039,
+    "privacy": -0.9894,
+    "status": -1.1522009,
+    "study": -0.9163481,
+    "unknown": -0.5888461
+  },
+  "save draft": {
+    "apply": -0.9903127,
+    "contact": -0.963655,
+    "draft": 0.8742914,
+    "location": -0.9932057,
+    "login": -0.9867229,
+    "privacy": -0.9788868,
+    "status": -0.9799803,
+    "study": -1.0171301,
+    "unknown": -0.9473946
+  },
+  "ai": {
+    "apply": -0.863764,
+    "contact": -0.7472378,
+    "draft": -0.7745219,
+    "location": -0.7895252,
+    "login": -0.7902159,
+    "privacy": -0.8089172,
+    "status": -0.8390476,
+    "study": -0.7446161,
+    "unknown": -0.5843867
+  },
+  "unfamiliarphrase": {
+    "apply": -0.9310058,
+    "contact": -0.8265471,
+    "draft": -0.6477343,
+    "location": -0.7463702,
+    "login": -0.8376647,
+    "privacy": -0.5830881,
+    "status": -0.8388014,
+    "study": -0.8038641,
+    "unknown": -0.6983439
+  }
+}

@@ -9,7 +9,7 @@ import { CtaSection } from '@/components/cta-section'
 export const metadata: Metadata = {
   title: 'Academics',
   description:
-    'Explore the planned faculties, programs, and areas of study at Mazowe University of Agricultural Science. All programs are proposed and subject to development and approval.',
+    'Explore the planned faculties, programs, and areas of study at Mazowe College. All programs are proposed and subject to development and approval.',
 }
 
 const faculties = [
@@ -166,7 +166,7 @@ export default function AcademicsPage() {
 
       <CtaSection
         title="Ready to apply?"
-        description="Formal applications are open for the intended August 2027 intake across the programs listed above."
+        description="Check admissions for available programmes and confirmed requirements."
       />
     </>
   )

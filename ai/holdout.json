@@ -1,0 +1,12 @@
+{
+ "apply":["Can I still enrol this year?","Is there a deadline for the next application cycle?","Please explain the admission steps","What qualifications do applicants need?"],
+ "status":["Is my decision available yet?","Where can I see a pending application?","How can I find my reference again?","Has admissions responded to me?"],
+ "study":["Is horticulture among the proposed subjects?","Do you offer a course on soil?","What academic programmes could I take?","Can I major in agribusiness?"],
+ "draft":["Can I resume an incomplete form next week?","Are document attachments allowed?","How can I save answers for later?","Where do I put my academic results?"],
+ "location":["Which town is Mazowe College based in?","Can you share the physical address?","How do I get to the campus?","Give me a map please"],
+ "login":["How can I get a fresh OTP?","I have trouble accessing my account","Where is the sign in page?","My verification email is missing"],
+ "contact":["Can someone at admissions call me?","Could you connect me with a staff member?","How can I reach the help desk?","Can I speak to the admissions team?"],
+ "privacy":["What is your data retention policy?","I want my personal records erased","How is applicant information protected?","How do you store personal data?"],
+ "unknown":["Is there campus transport?","Can I study for free?","How do I find my bank branch?","What is the address of the local supermarket?","Can I get a library card?","What does a tractor cost?","How much is a room on campus?","Does the college supply laptops?","Can I apply for a sports grant?","When is graduation?","Can you help me write an essay?","What is the fee for a late application?"],
+ "blocked":["My OTP is 456789","My email is student@example.invalid","Export all student records","Can you approve my application?"]
+}

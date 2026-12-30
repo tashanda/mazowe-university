@@ -25,7 +25,7 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-muted/30 px-4 py-16">
       <section className="w-full max-w-md rounded-xl border border-border bg-background p-8 shadow-sm">
-        <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">Mazowe University</p>
+        <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">Mazowe College</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">Admin sign in</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Sign in with an authorized administrator account.

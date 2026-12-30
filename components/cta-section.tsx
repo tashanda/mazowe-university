@@ -6,8 +6,8 @@ type CtaSectionProps = {
 }
 
 export function CtaSection({
-  title = 'Be part of a university in the making',
-  description = 'Applications are open for the intended August 2027 intake. Explore the available programs and submit your formal application online.',
+  title = 'Be part of a college in the making',
+  description = 'Explore planned programmes, check intake availability or return to your application.',
 }: CtaSectionProps) {
   return (
     <section className="bg-background">
@@ -23,7 +23,7 @@ export function CtaSection({
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <ActionLink href="/apply" variant="primary">
-              Apply Now
+              Applicant portal
             </ActionLink>
             <ActionLink href="/contact" variant="outline">
               Contact the Team

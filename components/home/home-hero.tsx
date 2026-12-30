@@ -1,9 +1,11 @@
+import {homepage} from '@/lib/portal'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { ActionLink } from '@/components/action-link'
 import { StatusBadge } from '@/components/status-badge'
 
-export function HomeHero() {
+export async function HomeHero() {
+ const content=await homepage()
   return (
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
       <div className="absolute inset-0">
@@ -16,11 +18,11 @@ export function HomeHero() {
           className="object-cover"
         />
         <div
-          className="absolute inset-0 bg-primary/85"
+          className="absolute inset-0 bg-primary/30"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-primary/40"
+          className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/15"
           aria-hidden="true"
         />
       </div>
@@ -35,14 +37,11 @@ export function HomeHero() {
           </StatusBadge>
 
           <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
-            Cultivating knowledge for Zimbabwe&apos;s agricultural future
+            {content.title}
           </h1>
 
           <p className="max-w-2xl text-lg leading-relaxed text-pretty text-primary-foreground/85 md:text-xl">
-            Mazowe University of Agricultural Science is a proposed university
-            being established in Mazowe District to connect agricultural
-            education, applied research, and community extension — supported by
-            responsible use of technology.
+            {content.introduction}
           </p>
 
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
@@ -55,7 +54,7 @@ export function HomeHero() {
               variant="outline-inverted"
               size="lg"
             >
-                Apply Now
+                Applicant portal
             </ActionLink>
           </div>
         </div>
